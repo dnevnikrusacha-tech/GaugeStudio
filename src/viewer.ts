@@ -317,6 +317,10 @@ export class Viewer {
     root.name = 'Gauge Studio | concept';
     root.userData = {
       draft: true,
+      application: 'Gauge Studio',
+      softwareDeveloper: 'ООО ТПК «ТомПрибор» (TomPribor)',
+      developerUrl: 'https://tompribor.ru/',
+      sourceCode: 'https://github.com/dnevnikrusacha-tech/GaugeStudio',
       nominalDiameterMm: p.diameter,
       port: p.port,
       threadLabel: p.thread,

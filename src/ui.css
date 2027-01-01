@@ -155,17 +155,42 @@ header {
   letter-spacing: -0.8px;
   white-space: nowrap;
 }
-.mark {
-  background: var(--blue);
-  border-radius: 11px;
-  width: 37px;
-  height: 37px;
-  color: white;
-  display: grid;
-  place-items: center;
+#company {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
 }
-.mark svg {
-  stroke-width: 2.2;
+#company img {
+  display: block;
+  width: 174px;
+  height: auto;
+}
+.wordmark > span {
+  border-left: 1px solid var(--line);
+  padding-left: 13px;
+}
+.credits, #sheet footer {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-weight: 560;
+  margin-top: 6px;
+}
+.credits a, .about a, #sheet a {
+  color: #0c5ba3;
+  text-underline-offset: 3px;
+}
+.credits a:hover, .about a:hover {
+  color: #083861;
+}
+.about, #sheet footer {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+#sheet footer {
+  font-size: 12px;
+  gap: 6px;
 }
 .sep {
   display: block;
@@ -179,7 +204,7 @@ header {
   margin-left: 19px;
 }
 #title {
-  max-width: 34vw;
+  max-width: min(31vw, calc(100vw - 850px));
   color: #344256;
 }
 #title span {
@@ -845,7 +870,7 @@ dialog .primary {
     padding: 0 16px;
   }
   #title {
-    max-width: 21vw;
+    max-width: calc(100vw - 800px);
   }
   #toolbar {
     inset-inline: 16px;
@@ -879,13 +904,8 @@ dialog .primary {
     gap: 7px;
     letter-spacing: -0.65px;
   }
-  .mark {
-    width: 31px;
-    height: 31px;
-    border-radius: 9px;
-  }
-  .mark svg {
-    width: 22px;
+  #company img {
+    width: 139px;
   }
   header > .sep,
   #project span,
@@ -1017,6 +1037,27 @@ dialog .primary {
     font-size: 16px;
   }
 }
+@media (max-width: 595px) {
+  .wordmark {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  #company {
+    min-height: 0;
+  }
+  #company img {
+    width: 124px;
+  }
+  .wordmark > span {
+    border: 0;
+    padding-left: 19px;
+    color: var(--sub);
+    font-weight: 580;
+    letter-spacing: 0;
+    font-size: 12px;
+  }
+}
 @media (max-width: 530px) {
   #views {
     position: absolute;
@@ -1052,12 +1093,8 @@ dialog .primary {
     font-size: 15px;
     gap: 4px;
   }
-  .mark {
-    width: 26px;
-    height: 26px;
-  }
-  .mark svg {
-    width: 19px;
+  #company img {
+    width: 116px;
   }
   #lang,
   #project,

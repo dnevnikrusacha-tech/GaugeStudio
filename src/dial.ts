@@ -35,13 +35,14 @@ export function hand(p: Project) {
   <circle cx="500" cy="500" r="41" fill="#202327" stroke="#61666a" stroke-width="4"/>
   <circle cx="500" cy="500" r="12" fill="#b5bbc0" /></g>`;
 }
-export function face(p: Project, lang: Lang, needle = false) {
+export function face(p: Project, lang: Lang, needle = false, companyLogo = '') {
   const bg = { white: '#fcfcfa', ivory: '#f6edce', black: '#191e26' }[p.dial];
   const ink = p.dial === 'black' ? '#f7f8fa' : '#14191f';
   const blue = p.dial === 'black' ? '#93c4ff' : '#24599c';
   const svg = [
     `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600" viewBox="0 0 1000 1000">
   <title>${escape(p.name)} · ${lang === 'ru' ? 'Эскиз' : 'Draft'}</title>
+  <desc>Gauge Studio by TomPribor · ТомПрибор · https://tompribor.ru/</desc>
   <circle cx="500" cy="500" r="500" fill="${bg}"/>`,
   ];
   if (p.arcs)
@@ -91,7 +92,13 @@ export function face(p: Project, lang: Lang, needle = false) {
     svg.push(
       `<image href="${p.logo}" x="400" y="349" width="200" height="74" preserveAspectRatio="xMidYMid meet"/>`,
     );
-  else if (p.brand) {
+  else if (p.tomPriborLogo && companyLogo) {
+    const w = p.secondary ? 216 : 286;
+    const cy = p.secondary ? 383 : 344;
+    if (p.dial === 'black')
+      svg.push(`<rect x="${490-w/2}" y="${cy-27}" width="${w+20}" height="54" rx="8" fill="#fcfcfa"/>`);
+    svg.push(`<image href="${companyLogo}" x="${500-w/2}" y="${cy-22}" width="${w}" height="44" preserveAspectRatio="xMidYMid meet"/>`);
+  } else if (p.brand) {
     const height = p.secondary ? 380 : 346;
     svg.push(label(p.brand, 500, height, 35, ink, p.secondary ? 203 : 249, 700));
   }

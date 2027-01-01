@@ -43,6 +43,7 @@ export type Project = {
   brand: string;
   caption: string;
   logo: string;
+  tomPriborLogo?: boolean;
 };
 export const initial: Project = {
   version: 1,
@@ -68,6 +69,7 @@ export const initial: Project = {
   brand: 'ТОМПРИБОР',
   caption: '',
   logo: '',
+  tomPriborLogo: true,
 };
 export const threads = ['М20×1,5', 'G 1/2', 'G 1/4', '1/2 NPT'];
 export const diameters = [40, 50, 63, 100, 150, 160, 250];
@@ -134,6 +136,7 @@ export function valid(p: Project): boolean {
         color(z.color) &&
         !p.zones.some((b) => b !== z && z.from < b.to && z.to > b.from),
     ) &&
+    (p.tomPriborLogo === undefined || typeof p.tomPriborLogo === 'boolean') &&
     typeof p.logo === 'string' &&
     (p.logo === '' ||
       (p.logo.length < 700000 && /^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]+=*$/.test(p.logo))),

@@ -1,7 +1,6 @@
 import {
   Box,
   CircleGauge,
-  Gauge,
   ChevronDown,
   ChevronRight,
   RotateCcw,
@@ -54,6 +53,14 @@ import {
 } from './model.ts';
 import { face, hand } from './dial.ts';
 import { Viewer } from './viewer.ts';
+
+// Keep the full PNG in the standalone file. Project JSON only needs a flag.
+const companyLogo = document.querySelector<HTMLImageElement>('#companyLogo')!.src;
+const renderDial = (needle = false) => face(p, lang, needle, companyLogo);
+const external = (url: string, label: string) =>
+  `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+const site = 'https://tompribor.ru/';
+const repository = 'https://github.com/dnevnikrusacha-tech/GaugeStudio';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const input = (id: string) => $<HTMLInputElement>(id);
@@ -131,7 +138,7 @@ const note = () =>
 const labels = () => [t('Шкала', 'Scale'), t('Корпус', 'Case'), t('Оформление', 'Design')];
 function mount() {
   $('app').innerHTML = `<header>
-    <div class="wordmark"><span class="mark">${icon(Gauge, 25)}</span>Gauge Studio</div>
+    <div class="wordmark"><a id="company" href="${site}" target="_blank" rel="noopener noreferrer"><img src="${companyLogo}" alt="ТомПрибор"></a><span>Gauge Studio</span></div>
     <i class="sep name-sep"></i><button id="title"></button>
     <div class="grow"></div>
     ${button('undo', Undo2, '')}${button('redo', Redo2, '')}<i class="sep"></i>
@@ -291,6 +298,8 @@ function title(id: string, text: string) {
 }
 function translate() {
   document.documentElement.lang = lang;
+  title('company', t('ТомПрибор · сайт разработчика', 'TomPribor · developer website'));
+  $('company').querySelector('img')!.alt = t('ТомПрибор', 'TomPribor');
   $('settings').textContent = t('Параметры', 'Parameters');
   for (const [id, s] of Object.entries({
     undo: t('Отменить', 'Undo'),
@@ -436,7 +445,7 @@ function refresh() {
   $<HTMLButtonElement>('undo').disabled = !undo.length;
   $<HTMLButtonElement>('redo').disabled = !redo.length;
   panel();
-  const svg = face(p, lang);
+  const svg = renderDial();
   $('flat').innerHTML = svg.replace('</svg>', '<g id="hands"></g></svg>');
   $('flat').setAttribute('role', 'img');
   $('flat').setAttribute(
@@ -500,7 +509,10 @@ function panel() {
   else designPanel(target);
   target.scrollTop = scroll;
   if (focus && $(focus) && target.contains($(focus))) $(focus).focus({ preventScroll: true });
-  $('asideFoot').innerHTML = `${icon(Info, 16)}<span>${note()}</span>`;
+  $('asideFoot').innerHTML = `${icon(Info, 16)}<div>${note()}
+    <div class="credits">${external(site, 'tompribor.ru')}
+    ${external(site + 'catalog/', t('Каталог', 'Catalogue'))}
+    ${external(repository, 'GitHub')}</div></div>`;
   for (const node of target.querySelectorAll<HTMLInputElement>('input[type=text]'))
     node.onkeydown = (e) => {
       if (e.key === 'Enter') node.blur();
@@ -613,11 +625,12 @@ function designPanel(el: HTMLElement) {
     </div><div class="section">
       <h2>${t('Надписи и логотип', 'Lettering and logo')}</h2>
       ${
-        p.logo
-          ? `<div class="row"><img class="thumb" src="${p.logo}" alt="">${button('clearLogo', X, t('Убрать логотип', 'Remove logo'), 'outlined', true)}</div>`
+        p.logo || p.tomPriborLogo
+          ? `<div class="row"><img class="thumb" src="${p.logo || companyLogo}" alt="${p.logo ? '' : 'ТомПрибор'}">${button('clearLogo', X, t('Убрать логотип', 'Remove logo'), 'outlined', true)}</div>`
           : `<label>${t('Надпись над осью', 'Upper label')}<input id="brand" type="text" maxlength="20" value="${esc(p.brand)}"></label>`
       }
       ${button('logo', ImagePlus, t('Загрузить логотип', 'Import logo'), 'outlined', true)}
+      ${p.logo || !p.tomPriborLogo ? button('restoreLogo', RotateCcw, t('Логотип «ТомПрибора»', 'Use TomPribor logo'), 'outlined', true) : ''}
       <p>${t('PNG или JPEG до 3 МБ. Логотип заменит верхнюю надпись и сохранится в файле проекта.', 'PNG or JPEG up to 3 MB. The logo replaces the upper label and is saved in the project file.')}</p>
       <label>${t('Надпись под шкалой', 'Lower label')}<input id="caption" type="text" maxlength="26" placeholder="${t('Например, линия 2', 'e.g. Line 2')}" value="${esc(p.caption)}"></label>
     </div>`;
@@ -626,7 +639,10 @@ function designPanel(el: HTMLElement) {
   if ($('brand')) change('brand', (brand) => edit({ brand }));
   change('caption', (caption) => edit({ caption }));
   bind('logo', () => $('logoFile').click());
-  if ($('clearLogo')) bind('clearLogo', () => edit({ logo: '' }));
+  if ($('clearLogo')) bind('clearLogo', () => edit({
+    logo: '', tomPriborLogo: false, brand: p.brand === initial.brand ? '' : p.brand,
+  }));
+  if ($('restoreLogo')) bind('restoreLogo', () => edit({ logo: '', tomPriborLogo: true }));
 }
 function popup(heading: string, body: string) {
   stop();
@@ -677,7 +693,9 @@ function projectDialog() {
         t('Новый проект', 'New project'),
         t('Текущий эскиз можно вернуть кнопкой «Отменить»', 'Use Undo to return to the current design'),
       ) +
-      `<p>${stored ? t('Последний эскиз сохранён в этом браузере.', 'Last design saved in this browser.') : t('Скачайте файл проекта, чтобы не потерять работу.', 'Download your project to keep a copy.')}</p>`,
+      `<p>${stored ? t('Последний эскиз сохранён в этом браузере.', 'Last design saved in this browser.') : t('Скачайте файл проекта, чтобы не потерять работу.', 'Download your project to keep a copy.')}</p>
+      <p class="about">${t('Gauge Studio разработан в ООО ТПК «ТомПрибор», Томск.', 'Gauge Studio is developed by TomPribor in Tomsk, Russia.')}
+      ${external(site, 'tompribor.ru')} · ${external(repository, 'GitHub')}</p>`,
   );
   bind('rename', rename);
   bind('save', () => {
@@ -736,7 +754,7 @@ function exportDialog() {
   );
   bind('svg', () => {
     dialog.close();
-    download(new Blob([face(p, lang)], { type: 'image/svg+xml;charset=utf-8' }), 'dial.svg');
+    download(new Blob([renderDial()], { type: 'image/svg+xml;charset=utf-8' }), 'dial.svg');
   });
   bind('png', () => {
     dialog.close();
@@ -827,7 +845,7 @@ async function readLogo() {
     canvas.height = Math.max(1, Math.round(img.height * s));
     canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height);
     img.close();
-    edit({ logo: canvas.toDataURL('image/png') });
+    edit({ logo: canvas.toDataURL('image/png'), tomPriborLogo: false });
   } catch {
     notify(t('Выберите PNG или JPEG до 3 МБ.', 'Choose a PNG or JPEG up to 3 MB.'));
   }
@@ -837,7 +855,7 @@ function toPNG(canvas: HTMLCanvasElement, name: string) {
 }
 async function raster() {
   const img = new Image();
-  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(face(p, lang, true));
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(renderDial(true));
   await img.decode();
   const c = document.createElement('canvas');
   c.width = c.height = 1600;
@@ -882,7 +900,8 @@ function prepareSheet() {
         : t('Нет', 'None'),
     ],
   ];
-  sheet.innerHTML = `<b>Gauge Studio · ${t('Эскиз для согласования', 'Draft for review')}</b><h1>${esc(p.name)}</h1>${face(p, lang, true)}
-    <table>${rows.map(([key, v]) => `<tr><th>${key}</th><td>${v}</td></tr>`).join('')}</table><p>${note()}</p>`;
+  sheet.innerHTML = `<b>Gauge Studio · ${t('Эскиз для согласования', 'Draft for review')}</b><h1>${esc(p.name)}</h1>${renderDial(true)}
+    <table>${rows.map(([key, v]) => `<tr><th>${key}</th><td>${v}</td></tr>`).join('')}</table><p>${note()}</p>
+    <footer>${t('Создано в Gauge Studio от «ТомПрибора»', 'Created in Gauge Studio by TomPribor')} · ${external(site,'tompribor.ru')}</footer>`;
 }
 mount();
