@@ -1,16 +1,18 @@
 # Gauge Studio
 
+**[Открыть редактор в браузере](https://dnevnikrusacha-tech.github.io/GaugeStudio/)** · **[Open the live editor](https://dnevnikrusacha-tech.github.io/GaugeStudio/)** · [English guide](#english)
+
 Редактор эскизов стрелочных манометров от «ТомПрибора». Настройте шкалу, проверьте читаемость делений на модели и сохраните эскиз для обсуждения с инженером.
 
-**[Скачать Gauge Studio в ZIP](https://github.com/dnevnikrusacha-tech/GaugeStudio/archive/refs/heads/main.zip)** · Распакуйте архив и откройте `GaugeStudio.html` в браузере. Устанавливать ничего не нужно.
+Для работы без интернета [скачайте HTML](https://github.com/dnevnikrusacha-tech/GaugeStudio/releases/download/v0.1.0/GaugeStudio.html) и откройте его в браузере. [Пример 3D-модели](https://github.com/dnevnikrusacha-tech/GaugeStudio/releases/download/v0.1.0/GaugeStudio-demo.glb) можно посмотреть отдельно.
 
-**[Download Gauge Studio](https://github.com/dnevnikrusacha-tech/GaugeStudio/archive/refs/heads/main.zip)** · Extract the ZIP, open `GaugeStudio.html` and click **RU** for English. [English guide](#english)
+[Offline HTML](https://github.com/dnevnikrusacha-tech/GaugeStudio/releases/download/v0.1.0/GaugeStudio.html) · [3D sample](https://github.com/dnevnikrusacha-tech/GaugeStudio/releases/download/v0.1.0/GaugeStudio-demo.glb) · [Исходники и примеры / Source and examples (ZIP)](https://github.com/dnevnikrusacha-tech/GaugeStudio/archive/refs/heads/main.zip)
 
 ![Редактор шкалы и объёмная модель](docs/preview.png)
 
 ## Начало работы
 
-Откройте готовый HTML-файл в браузере или соберите его из исходников. Интернет для работы редактора не требуется. Для объёмного вида нужен WebGL 2. Если он недоступен, редактор откроет плоский циферблат.
+Перейдите по ссылке вверху страницы или откройте скачанный HTML-файл. Для объёмного вида нужен WebGL 2. Если он недоступен, редактор откроет плоский циферблат.
 
 1. В разделе «Шкала» задайте единицы, минимум и максимум. Введите число интервалов между подписанными отметками и число делений в каждом интервале. Дробные числа можно вводить с запятой или точкой.
 2. Выберите вторую шкалу или добавьте цветовые зоны. Зоны можно ставить вплотную. Пересечения редактор отклонит.
@@ -55,7 +57,7 @@ npm test
 npm run build
 ```
 
-Откройте `dist/index.html`. Локальный сервер не нужен. Сборка включает код, шрифты и стили в один файл. Приложение не отправляет заявки, файлы и телеметрию. Серверной части, входа в аккаунт и подключения к CRM нет.
+Откройте `dist/index.html`. Локальный сервер не нужен. Сборка включает код, шрифты и стили в один файл. Для обновления сайта после проверки сборки синхронизируйте `GaugeStudio.html` и `docs/index.html` с этим файлом. GitHub Pages публикует каталог `docs` из ветки `main`.
 
 * `src/model.ts` содержит расчёты и проверку входных данных.
 * `src/dial.ts` строит SVG.
