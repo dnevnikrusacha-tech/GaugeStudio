@@ -1,0 +1,21 @@
+{
+  "name": "gauge-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Standalone bilingual editor for pressure gauge sketches",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/onest": "6.0.2",
+    "lucide": "1.98.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.188.0",
+    "esbuild": "0.28.2",
+    "typescript": "7.1.2"
+  }
+}
