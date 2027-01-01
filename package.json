@@ -1,8 +1,12 @@
 {
   "name": "gauge-studio",
   "private": true,
-  "version": "0.1.0",
-  "description": "Standalone bilingual editor for pressure gauge sketches",
+  "version": "0.2.0",
+  "description": "Gauge Studio by TomPribor — bilingual pressure gauge editor, unit converter and 3D viewer",
+  "author": { "name": "ТомПрибор (TomPribor)", "url": "https://tompribor.ru/" },
+  "homepage": "https://dnevnikrusacha-tech.github.io/GaugeStudio/",
+  "repository": { "type": "git", "url": "git+https://github.com/dnevnikrusacha-tech/GaugeStudio.git" },
+  "keywords": ["pressure-gauge", "instrumentation", "tompribor", "threejs", "svg", "gltf", "webgl"],
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit && node build.mjs",
