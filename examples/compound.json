@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "Разрежение и давление",
+  "min": -100,
+  "max": 100,
+  "unit": "kPa",
+  "secondary": "",
+  "major": 8,
+  "minor": 10,
+  "arcs": true,
+  "position": 0.325,
+  "zones": [
+    {
+      "from": -100,
+      "to": 0,
+      "color": "#2972d0"
+    },
+    {
+      "from": 0,
+      "to": 100,
+      "color": "#da6d28"
+    }
+  ],
+  "diameter": 100,
+  "port": "bottom",
+  "thread": "М20×1,5",
+  "finish": "black",
+  "dial": "ivory",
+  "hand": "#28323b",
+  "brand": "ТОМПРИБОР",
+  "caption": "",
+  "logo": ""
+}
